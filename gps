@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Guia Acessível da Escola</title><style>
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+#mapa {
+    width: 90%;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 18px;
+}
+</style></head><body><h1>🔊 Guia da Escola</h1><button onclick="iniciarAssistente()">🔗 Falar</button>
+
+<br><!-- SUA PLANTA --><img id="mapa" src="planta.jpg" alt="Mapa da escola"><script>
+function falar(texto) {
+    const fala = new SpeechSynthesisUtterance(texto);
+    fala.lang = "pt-BR";
+    speechSynthesis.speak(fala);
+}
+
+function iniciarAssistente() {
+    falar("Olá, como posso ajudar?");
+    ouvir();
+}
+
+function ouvir() {
+    const reconhecimento = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    reconhecimento.lang = "pt-BR";
+
+    reconhecimento.onresult = function(event) {
+        const comando = event.results[0][0].transcript.toLowerCase();
+        responder(comando);
+    };
+
+    reconhecimento.start();
+}
+
+function responder(comando) {
+
+    if (comando.includes("banheiro")) {
+        falar("Siga reto e vire à direita.");
+    }
+
+    else if (comando.includes("diretoria")) {
+        falar("Vire à esquerda próximo à entrada.");
+    }
+
+    else if (comando.includes("quadra")) {
+        falar("Siga até o final e vá para a área externa.");
+    }
+
+    else {
+        falar("Não entendi, pode repetir?");
+        ouvir();
+    }
+}
+</script></body>
+</html>
